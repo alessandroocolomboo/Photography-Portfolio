@@ -1,129 +1,198 @@
 <!doctype html>
 <!--
-  PORTFOLIO FOTOGRAFICO. Le foto si aggiungono caricandole nelle cartelle, senza toccare codice.
- 
-  DOVE VANNO LE FOTO
-    foto/home        pagina di apertura
-    foto/motorsport  foto/sky  foto/nature  foto/street
- 
+  PORTFOLIO FOTOGRAFICO. Foto e storie si aggiungono caricando file nelle cartelle, senza toccare codice.
+
+  STORIES (pagina di apertura): un lavoro = una cartella dentro  storie/
+    Il nome della cartella è  DATA TITOLO :
+      storie/2026-09-07 WEC - Monza/            giorno, mese, anno
+      storie/2026-05 Italian GT Sprint - Mugello/   solo mese e anno
+      storie/2025 Titolo del lavoro/             solo anno
+    La data decide l'ordine (prima il più recente) e compare sotto il titolo.
+    Foto principale: chiamala  cover.jpg . Se non c'è, si usa la prima in ordine alfabetico.
+    Testo facoltativo: un file  testo.txt  nella cartella; compare sotto il titolo della storia.
+    Da PC il modo più veloce: prepara sul computer la cartella storie/<data titolo>/ con le foto
+    e trascinala in "Add file > Upload files" dalla pagina principale del repository.
+
+  PORTFOLIO: foto sciolte per genere
+    foto/home         griglia "All" della pagina Portfolio
+    foto/motorsport   foto/sky   foto/nature   foto/street
+
   AGGIUNGERE FOTO (anche da telefono, dal browser su github.com)
     Entra nella cartella, Add file > Upload files, scegli le foto, Commit changes.
     Dopo un paio di minuti sono online.
     Ordine: alfabetico per nome file. Per sceglierlo, rinominale 01-..., 02-..., 03-...
     Formati: JPG, PNG, WEBP. Le HEIC dell'iPhone non si vedono nella maggior parte dei browser.
     Togliere una foto: aprila su GitHub, menu "..." > Delete file.
- 
-  CREARE LE CARTELLE (una volta sola: GitHub non crea cartelle vuote)
-    Add file > Create new file, come nome scrivi  foto/home/leggimi.txt , una parola dentro, Commit.
-    Ripeti con foto/motorsport/leggimi.txt, foto/sky/..., foto/nature/..., foto/street/...
- 
-  CONTATTI: si modificano qui sotto, in SITO.
+
+  CREARE UNA CARTELLA DAL TELEFONO (GitHub non crea cartelle vuote)
+    Add file > Create new file, come nome scrivi per esempio  storie/2026-09-07 WEC - Monza/testo.txt ,
+    scrivi due righe sul lavoro, Commit. Poi entra nella cartella e carica le foto.
+
+  CONTATTI E FRASE DI APERTURA: si modificano qui sotto, in SITO.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <script>
 /* ===================== DA MODIFICARE (solo questo) ===================== */
- 
+
 const SITO = {
   nome: "Alessandro Colombo",
-  email: "alessandroocolombo@gmail.com",       // es. "nome@esempio.it"
-  instagram: "alessandrocolombo.pic",   // es. "tuonome" (senza @)
+  frase: "Motorsport, sky, nature and street.",   // frase sotto il nome nella pagina di apertura
+  email: "alessandroocolombo@gmail.com",
+  telefono: "",                                   // es. "+39 333 1234567" (vuoto = non compare)
+  instagram: "alessandrocolombo.pic",             // senza @
 };
- 
-// Voci del menu, in quest'ordine. Ognuna mostra la cartella foto/<nome in minuscolo>.
+
+// Generi della pagina Portfolio, in quest'ordine. Ognuno mostra la cartella foto/<nome in minuscolo>.
 const SEZIONI = ["Motorsport", "Sky", "Nature", "Street"];
- 
+
 // true: il sito rimpicciolisce da solo le foto per farle caricare veloci (servizio gratuito images.weserv.nl).
 // false: mostra i file originali così come li carichi.
 const RIDIMENSIONA = true;
- 
+
 // Lascia vuoto. Serve solo se un giorno colleghi un dominio tuo (es. alessandrocolombo.it).
 const GITHUB = { utente: "", repository: "" };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#191919">
+<link rel="icon" type="image/png" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
 <title>Alessandro Colombo</title>
 <meta name="description" content="Photography by Alessandro Colombo: motorsport, sky, nature, street.">
-<meta property="og:title" content="Alessandro Colombo">
-<meta property="og:description" content="Motorsport, sky, nature, street.">
-<!-- Anteprima del link su WhatsApp/Instagram: togli il commento e metti l'indirizzo vero di una foto.-->
-<meta property="og:image" content="https://alessandroocolomboo.github.io/favicon.png">
- 
+<meta property="og:title" content="Alessandro Colombo Photography">
+<meta property="og:description" content="Stories and photos: motorsport, sky, nature, street.">
+<meta property="og:image" content="https://alessandroocolomboo.github.io/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --nero: #000000;
+    --sfondo: #212121;
+    --testata: #191919;
     --bianco: #FFFFFF;
-    --grigio: #8C8C8C;
-    --sagoma: #1A1A1A;
-    --gap: clamp(6px, .6vw, 8px);
-    --colonna: 1200px;   /* larghezza massima di foto e testi */
+    --grigio: #9E9E9E;
+    --tenue: #C4C4C4;
+    --sagoma: #2B2B2B;
+    --gap: 8px;
+    --colonna: 1150px;   /* larghezza massima di foto e storie */
     --bordo: clamp(12px, 3vw, 40px);
+    --h-testa: 68px;
     --font: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { background: var(--nero); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  html { background: var(--sfondo); color-scheme: dark; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--nero); color: var(--bianco);
+    margin: 0; background: var(--sfondo); color: var(--bianco);
     font-family: var(--font); font-size: 1rem; line-height: 1.5;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  body:has(dialog[open]) { overflow: hidden; }
   :focus-visible { outline: 2px solid var(--bianco); outline-offset: 3px; }
- 
-  /* Testata: nome a sinistra, menu a destra */
-  .testa, .menu-testa {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: calc(env(safe-area-inset-top, 0px) + 14px) var(--bordo) 14px;
+  a { color: inherit; }
+
+  /* Testata: voci a sinistra, nome al centro */
+  .testa {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 26px 20px;
+    background: var(--testata);
   }
-  .testa { position: sticky; top: 0; z-index: 10; background: var(--nero); }
-  .logo {
-    color: var(--bianco); text-decoration: none;
-    font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.3rem); letter-spacing: .01em;
+  .nav { display: flex; gap: 24px; }
+  .nav a { color: var(--grigio); text-decoration: none; font-weight: 500; font-size: 1.0625rem; transition: color .15s; }
+  .nav a:hover, .nav a[aria-current="page"] { color: var(--bianco); }
+  .nav a[aria-current="page"] { font-weight: 600; }
+  .nome {
+    grid-column: 2; color: var(--bianco); text-decoration: none; white-space: nowrap;
+    font-weight: 700; font-size: clamp(1.15rem, 1.7vw, 1.4rem); letter-spacing: .005em;
   }
-  .icona-btn {
-    width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center;
+  @media (min-width: 721px) { .testa { position: sticky; top: 0; z-index: 10; } }
+  @media (max-width: 720px) {
+    .testa { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 16px) 14px 14px; }
+    .nome { grid-column: 1; grid-row: 1; }
+    .nav { grid-row: 2; gap: 22px; }
+    .nav a { font-size: .9375rem; }
+  }
+
+  #pagina { min-height: 50vh; }
+  .colonna { max-width: calc(var(--colonna) + 2 * var(--bordo)); margin-inline: auto; padding-inline: var(--bordo); }
+
+  /* Apertura (Stories) */
+  .eroe {
+    position: relative; min-height: calc(100svh - var(--h-testa));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 40px 20px 110px;
+  }
+  .eroe h1 { margin: 0; font-weight: 700; font-size: clamp(2.4rem, 6.4vw, 4.75rem); line-height: 1.08; }
+  .eroe p { margin: 18px 0 0; color: var(--tenue); font-size: clamp(1rem, 1.5vw, 1.3rem); }
+  .giu {
+    position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%);
+    width: 64px; height: 44px; display: grid; place-items: center;
     background: none; border: 0; color: var(--bianco); cursor: pointer;
   }
-  .icona-btn svg { width: 26px; height: 26px; }
- 
-  /* Menu a tutto schermo */
-  dialog#menu {
-    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-    margin: 0; padding: 0; border: 0; background: var(--nero); color: var(--bianco);
+  .giu svg { width: 46px; height: 24px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .giu svg { animation: dondola 2.4s ease-in-out infinite; }
+    @keyframes dondola { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
   }
-  dialog#menu::backdrop { background: var(--nero); }
-  dialog#menu[open] { display: flex; flex-direction: column; animation: entra .2s ease-out; }
-  .menu-voci {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: clamp(14px, 3.2vh, 30px); padding: 0 var(--bordo) 10vh;
+
+  .storie { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .storia {
+    position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+    background: #000; color: var(--bianco); text-decoration: none;
   }
-  .menu-voci a {
-    color: var(--grigio); text-decoration: none;
-    font-weight: 500; font-size: clamp(1.6rem, 6vw, 2.6rem); letter-spacing: .01em;
+  .storia img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform .9s cubic-bezier(.2, .6, .2, 1);
   }
-  .menu-voci a:hover, .menu-voci a[aria-current="page"] { color: var(--bianco); }
-  @keyframes entra { from { opacity: 0; } to { opacity: 1; } }
- 
-  /* Pagine: tutto il contenuto sta in una colonna centrata */
-  #pagina, .piede { max-width: calc(var(--colonna) + 2 * var(--bordo)); margin-inline: auto; }
+  .storia::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(0,0,0,.55) 72%, rgba(0,0,0,.85) 100%);
+  }
+  .storia-testo {
+    position: absolute; left: 0; right: 0; bottom: clamp(18px, 5%, 44px); z-index: 1;
+    display: grid; gap: 2px; padding: 0 20px; text-align: center;
+  }
+  .storia-titolo { font-weight: 500; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.3; }
+  .storia-data { color: var(--tenue); font-size: .875rem; }
+  @media (hover: hover) { .storia:hover img { transform: scale(1.025); } }
+  @media (max-width: 720px) { .storia { aspect-ratio: 4 / 3; } }
+
+  /* Titoli di pagina */
   .titolo {
-    margin: clamp(10px, 2.5vw, 28px) var(--bordo) clamp(16px, 2.5vw, 28px);
-    font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; letter-spacing: .01em;
+    margin: clamp(44px, 6vw, 84px) 0 clamp(26px, 3vw, 40px); text-align: center;
+    font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.2;
   }
-  .avviso { margin: 4px var(--bordo) 16px; padding: 10px 14px; border: 1px solid #3A3A3A; color: #CFCFCF; font-size: .875rem; line-height: 1.45; }
+  .filtri { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin: 0 0 clamp(32px, 4.5vw, 64px); }
+  .filtri a { color: var(--grigio); text-decoration: none; font-weight: 500; font-size: .9375rem; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+  .filtri a:hover { color: var(--bianco); }
+  .filtri a[aria-current="page"] { color: var(--bianco); border-bottom-color: var(--bianco); }
+
+  /* Pagina di una storia */
+  .storia-testa { text-align: center; margin: clamp(36px, 5vw, 72px) 0 clamp(30px, 4vw, 56px); }
+  .storia-testa .titolo { margin: 14px 0 6px; font-size: clamp(1.6rem, 3vw, 2.375rem); }
+  .storia-testa .data { margin: 0; color: var(--tenue); font-size: .9375rem; }
+  .storia-testa .testo { max-width: 680px; margin: 22px auto 0; color: var(--tenue); white-space: pre-line; }
+  .indietro { color: var(--grigio); text-decoration: none; font-size: .875rem; font-weight: 500; }
+  .indietro:hover { color: var(--bianco); }
+  .storia-piede {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px;
+    margin-top: clamp(36px, 5vw, 64px); font-size: .9375rem;
+  }
+  .storia-piede a { color: var(--grigio); text-decoration: none; font-weight: 500; }
+  .storia-piede a:hover { color: var(--bianco); }
+  .storia-piede .succ { margin-left: auto; text-align: right; }
+
+  .avviso { margin: 20px auto 0; max-width: calc(var(--colonna) + 2 * var(--bordo)); padding: 10px 14px; border: 1px solid #3A3A3A; color: #CFCFCF; font-size: .875rem; line-height: 1.45; }
   .avviso code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; color: var(--bianco); }
-  .vuoto { margin: 0 var(--bordo); color: var(--grigio); }
- 
-  .griglia { display: flex; flex-direction: column; gap: var(--gap); padding: 0 var(--bordo); }
+  .vuoto { color: var(--grigio); text-align: center; }
+
+  /* Griglia a righe giustificate */
+  .griglia { display: flex; flex-direction: column; gap: var(--gap); }
   .riga { display: flex; gap: var(--gap); }
-  /* Ogni foto prende spazio in proporzione al suo formato: così tutte le foto della riga hanno la stessa altezza */
   .scatto {
     flex: var(--r, 1.5) 1 0px; min-width: 0; aspect-ratio: var(--r, 1.5);
     display: block; padding: 0; border: 0; background: var(--sagoma); cursor: zoom-in; position: relative; overflow: hidden;
@@ -136,23 +205,26 @@ const GITHUB = { utente: "", repository: "" };
     content: attr(data-msg); position: absolute; inset: 0; display: grid; place-items: center;
     padding: 12px; text-align: center; font-size: .8125rem; color: var(--grigio);
   }
- 
-  .contatti { margin: 0 var(--bordo); display: grid; gap: 28px; }
+
+  /* Contatti */
+  .contatti { display: grid; gap: 30px; justify-items: center; text-align: center; margin: 0; }
   .contatti div { display: grid; gap: 4px; }
   .contatti dt { font-size: .8125rem; color: var(--grigio); letter-spacing: .02em; }
-  .contatti dd { margin: 0; font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.5rem); overflow-wrap: anywhere; }
-  .contatti a { color: var(--bianco); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+  .contatti dd { margin: 0; font-weight: 500; font-size: clamp(1.1rem, 2.2vw, 1.4rem); overflow-wrap: anywhere; }
+  .contatti a { text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35); }
   .contatti a:hover { border-bottom-color: var(--bianco); }
- 
-  .piede { padding: clamp(48px, 7vw, 88px) var(--bordo) 28px; color: var(--grigio); font-size: .75rem; letter-spacing: .02em; }
- 
+
+  .piede { padding: clamp(56px, 8vw, 100px) var(--bordo) 32px; color: var(--grigio); font-size: .75rem; letter-spacing: .02em; text-align: center; }
+
   /* Foto a schermo intero */
   dialog#lb {
     position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-    margin: 0; padding: 0; border: 0; background: var(--nero); color: var(--bianco);
+    margin: 0; padding: 0; border: 0; background: var(--testata); color: var(--bianco);
   }
-  dialog#lb::backdrop { background: var(--nero); }
+  dialog#lb::backdrop { background: var(--testata); }
   dialog#lb[open] { display: block; animation: entra .18s ease-out; }
+  body:has(dialog[open]) { overflow: hidden; }
+  @keyframes entra { from { opacity: 0; } to { opacity: 1; } }
   .lb-figura {
     margin: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto;
     padding: calc(env(safe-area-inset-top, 0px) + 60px) clamp(8px, 5vw, 72px) env(safe-area-inset-bottom, 0px);
@@ -166,32 +238,24 @@ const GITHUB = { utente: "", repository: "" };
   .lb-prec, .lb-succ { top: 50%; transform: translateY(-50%); }
   .lb-prec { left: 4px; } .lb-succ { right: 4px; }
   @media (hover: none) { .lb-prec, .lb-succ { display: none; } }
-  @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none !important; } .storia img { transition: none; } }
 </style>
 </head>
 <body>
- 
-<header class="testa">
-  <a class="logo" id="logo" href="#"></a>
-  <button class="icona-btn" id="apri-menu" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
-  </button>
+
+<header class="testa" id="testa">
+  <nav class="nav" aria-label="Main">
+    <a href="#/portfolio" data-voce="portfolio">Portfolio</a>
+    <a href="#/" data-voce="stories">Stories</a>
+    <a href="#/contact" data-voce="contact">Contact</a>
+  </nav>
+  <a class="nome" id="nome" href="#/"></a>
 </header>
- 
-<dialog id="menu" aria-label="Menu">
-  <div class="menu-testa">
-    <a class="logo" id="logo-menu" href="#"></a>
-    <button class="icona-btn" id="chiudi-menu" type="button" aria-label="Close menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
-    </button>
-  </div>
-  <nav class="menu-voci" id="voci"></nav>
-</dialog>
- 
+
 <main id="pagina"></main>
- 
+
 <footer class="piede" id="piede"></footer>
- 
+
 <dialog id="lb" aria-label="Photo">
   <figure class="lb-figura" id="lb-figura">
     <img id="lb-img" alt="">
@@ -210,15 +274,19 @@ const GITHUB = { utente: "", repository: "" };
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4l8 8-8 8"/></svg>
   </button>
 </dialog>
- 
+
 <script>
 const $ = (id) => document.getElementById(id);
-const CONTATTI = "Contacts";
+const CARTELLA_STORIE = "storie";
 const ESTENSIONI = /\.(jpe?g|png|webp|avif|gif)$/i;
-const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+const MESI = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
- 
+const el = (tag, cls, testo) => { const e = document.createElement(tag); if (cls) e.className = cls; if (testo != null) e.textContent = testo; return e; };
+const ordina = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+const urlDi = (percorso) => percorso.split("/").map(encodeURIComponent).join("/");
+const nomeFile = (percorso) => percorso.slice(percorso.lastIndexOf("/") + 1);
+
 /* Da quale repository leggere le cartelle: si ricava dall'indirizzo del sito */
 function trovaRepository() {
   if (GITHUB.utente && GITHUB.repository) return { owner: GITHUB.utente, repo: GITHUB.repository };
@@ -230,27 +298,118 @@ function trovaRepository() {
 }
 const repo = trovaRepository();
 const anteprima = !repo;
- 
-async function leggiCartella(cartella) {
-  const chiave = "cartella:" + cartella;
+
+/* ---------- Dati: un'unica richiesta a GitHub con l'elenco di tutti i file ---------- */
+async function leggiAlbero() {
   try {
-    const c = JSON.parse(sessionStorage.getItem(chiave));
-    if (c && Date.now() - c.t < 5 * 60 * 1000) return c.foto;
+    const c = JSON.parse(sessionStorage.getItem("albero"));
+    if (c && Date.now() - c.t < 5 * 60 * 1000) return c.file;
   } catch (e) {}
-  const url = `https://api.github.com/repos/${repo.owner}/${repo.repo}/contents/foto/${encodeURIComponent(cartella)}`;
-  const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-  if (r.status === 404) return [];
-  if (r.status === 403 || r.status === 429) throw new Error("limite");
-  if (!r.ok) throw new Error("errore");
-  const dati = await r.json();
-  const foto = (Array.isArray(dati) ? dati : [])
-    .filter(x => x.type === "file" && ESTENSIONI.test(x.name))
-    .map(x => x.path)
-    .sort((p, q) => p.localeCompare(q, undefined, { numeric: true, sensitivity: "base" }));
-  try { sessionStorage.setItem(chiave, JSON.stringify({ t: Date.now(), foto })); } catch (e) {}
-  return foto;
+  let ramoNoto = null;
+  try { ramoNoto = localStorage.getItem("ramo"); } catch (e) {}
+  const prove = [...new Set([ramoNoto, "HEAD", "main", "master"].filter(Boolean))];
+  for (const ramo of prove) {
+    const url = `https://api.github.com/repos/${repo.owner}/${repo.repo}/git/trees/${encodeURIComponent(ramo)}?recursive=1`;
+    const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (r.status === 403 || r.status === 429) throw new Error("limite");
+    if (!r.ok) continue;
+    const dati = await r.json();
+    const file = (dati.tree || []).filter(x => x.type === "blob").map(x => x.path);
+    try {
+      localStorage.setItem("ramo", ramo);
+      sessionStorage.setItem("albero", JSON.stringify({ t: Date.now(), file }));
+    } catch (e) {}
+    return file;
+  }
+  throw new Error("errore");
 }
- 
+
+function formattaData(a, m, g) {
+  if (!a) return "";
+  if (m && g) return `${g} ${MESI[m - 1]} ${a}`;
+  if (m) return `${MESI[m - 1]} ${a}`;
+  return String(a);
+}
+
+/* "2026-09-07 WEC - Monza" -> data + titolo */
+function leggiNomeStoria(cartella) {
+  const m = cartella.match(/^(\d{4})(?:[-_.](\d{1,2}))?(?:[-_.](\d{1,2}))?(?=[\s_\-–—]|$)[\s_\-–—]*(.*)$/);
+  let a = 0, mese = 0, g = 0, titolo = cartella;
+  if (m) {
+    a = +m[1]; mese = +(m[2] || 0); g = +(m[3] || 0);
+    if (mese < 1 || mese > 12) { mese = 0; g = 0; }
+    if (g < 1 || g > 31) g = 0;
+    titolo = m[4] || cartella;
+  }
+  titolo = titolo.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+  return { titolo, data: formattaData(a, mese, g), ordine: a * 10000 + mese * 100 + g };
+}
+
+function costruisciCatalogo(file) {
+  const inCartella = (cartella) => {
+    const pre = cartella.toLowerCase() + "/";
+    return file.filter(p => p.toLowerCase().startsWith(pre) && !p.slice(pre.length).includes("/") && ESTENSIONI.test(p))
+      .sort(ordina).map(urlDi);
+  };
+  const gruppi = new Map();
+  const pre = CARTELLA_STORIE + "/";
+  file.forEach(p => {
+    if (!p.toLowerCase().startsWith(pre)) return;
+    const parti = p.slice(pre.length).split("/");
+    if (parti.length !== 2) return;
+    const [cartella, nome] = parti;
+    if (!gruppi.has(cartella)) gruppi.set(cartella, { cartella, foto: [], testo: null });
+    const s = gruppi.get(cartella);
+    if (ESTENSIONI.test(nome)) s.foto.push(p);
+    else if (/^testo\.txt$/i.test(nome)) s.testo = urlDi(p);
+  });
+  const usati = new Set();
+  const storie = [...gruppi.values()].filter(s => s.foto.length).map(s => {
+    s.foto.sort(ordina);
+    const copertina = s.foto.find(p => /^cover\./i.test(nomeFile(p))) || s.foto[0];
+    const foto = [copertina, ...s.foto.filter(p => p !== copertina)].map(urlDi);
+    let id = slug(s.cartella) || "story";
+    while (usati.has(id)) id += "-1";
+    usati.add(id);
+    return { id, ...leggiNomeStoria(s.cartella), copertina: urlDi(copertina), foto, testo: s.testo, nomeCartella: s.cartella };
+  }).sort((x, y) => (y.ordine - x.ordine) || ordina(x.nomeCartella, y.nomeCartella));
+  return { cartella: (nome) => inCartella("foto/" + nome), storie };
+}
+
+/* In anteprima (file aperto dal computer) si vedono sagome al posto delle foto */
+function sagome(quante, seme) {
+  const forme = [[3,2],[2,3],[3,2],[3,2],[2,3],[16,9],[3,2],[2,3],[3,2],[3,2],[2,3],[3,2]];
+  const toni = ["#2A2A2A", "#303030", "#272727", "#353535"];
+  return Array.from({ length: quante }, (_, i) => {
+    const [w, h] = forme[(i + seme) % forme.length];
+    const W = w * 120, H = h * 120;
+    const s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<rect width="100%" height="100%" fill="${toni[(i + seme) % 4]}"/><text x="50%" y="50%" text-anchor="middle" ` +
+      `dominant-baseline="middle" font-family="Arial, sans-serif" font-size="${Math.min(W, H) / 9}" fill="#555">${w}:${h}</text></svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(s);
+  });
+}
+function catalogoAnteprima() {
+  const esempi = ["2026-09-07 WEC - Monza", "2026-05 Example story", "2025 Another story"];
+  return {
+    cartella: (nome) => sagome(nome === "home" ? 12 : 9, Math.max(0, SEZIONI.findIndex(s => slug(s) === nome)) * 3),
+    storie: esempi.map((c, i) => {
+      const foto = sagome(8, i * 2);
+      const copertina = sagome(1, 5)[0];
+      return { id: slug(c), ...leggiNomeStoria(c), copertina, foto: [copertina, ...foto], testo: null, nomeCartella: c };
+    }),
+  };
+}
+
+let promessaCatalogo = null;
+function catalogo() {
+  if (anteprima) return Promise.resolve(catalogoAnteprima());
+  if (!promessaCatalogo) {
+    promessaCatalogo = leggiAlbero().then(costruisciCatalogo).catch(e => { promessaCatalogo = null; throw e; });
+  }
+  return promessaCatalogo;
+}
+
 /* Versione rimpicciolita della foto; se il servizio non risponde si usa l'originale */
 function versione(file, larghezza) {
   if (!RIDIMENSIONA || file.startsWith("data:")) return file;
@@ -265,103 +424,190 @@ function caricaConRiserva(img, file, larghezza, seFallisce) {
   };
   img.src = versione(file, larghezza);
 }
- 
-function sagome(quante, seme) {
-  const forme = [[3,2],[2,3],[3,2],[3,2],[2,3],[16,9],[3,2],[2,3],[3,2],[3,2],[2,3],[3,2]];
-  const toni = ["#1C1C1C", "#232323", "#191919", "#2A2A2A"];
-  return Array.from({ length: quante }, (_, i) => {
-    const [w, h] = forme[(i + seme) % forme.length];
-    const W = w * 120, H = h * 120;
-    const s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
-      `<rect width="100%" height="100%" fill="${toni[(i + seme) % 4]}"/><text x="50%" y="50%" text-anchor="middle" ` +
-      `dominant-baseline="middle" font-family="Arial, sans-serif" font-size="${Math.min(W, H) / 9}" fill="#4A4A4A">${w}:${h}</text></svg>`;
-    return { file: "data:image/svg+xml," + encodeURIComponent(s) };
+
+/* ---------- Percorsi ---------- */
+function leggiRotta(hash = location.hash) {
+  let h = hash.replace(/^#\/?/, "");
+  try { h = decodeURIComponent(h); } catch (e) {}
+  const parti = h.split("/").filter(Boolean).map(p => p.toLowerCase());
+  const [a, b] = parti;
+  if (!a || a === "stories") return b ? { tipo: "storia", id: b } : { tipo: "home" };
+  if (a === "portfolio") return { tipo: "portfolio", sezione: SEZIONI.find(s => slug(s) === b) || null };
+  if (a === "contact" || a === "contacts" || a === "contatti") return { tipo: "contatti" };
+  const vecchia = SEZIONI.find(s => slug(s) === a);   // vecchi link tipo  #street
+  if (vecchia) return { tipo: "portfolio", sezione: vecchia };
+  return { tipo: "home" };
+}
+
+function segnaVoce(rotta) {
+  const attiva = rotta.tipo === "portfolio" ? "portfolio" : rotta.tipo === "contatti" ? "contact" : "stories";
+  document.querySelectorAll(".nav a").forEach(a => {
+    if (a.dataset.voce === attiva) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
- 
-/* Testata e menu */
-function intestazione() {
-  $("logo").textContent = SITO.nome;
-  $("logo-menu").textContent = SITO.nome;
-  $("piede").textContent = `© ${new Date().getFullYear()} ${SITO.nome}`;
-  [...SEZIONI, CONTATTI].forEach(nome => {
-    const a = el("a"); a.href = "#" + slug(nome); a.textContent = nome;
-    a.addEventListener("click", () => menu.close());
-    $("voci").append(a);
-  });
-}
-const menu = $("menu");
-$("apri-menu").addEventListener("click", () => { menu.showModal(); $("apri-menu").setAttribute("aria-expanded", "true"); });
-$("chiudi-menu").addEventListener("click", () => menu.close());
-menu.addEventListener("close", () => $("apri-menu").setAttribute("aria-expanded", "false"));
-$("logo-menu").addEventListener("click", () => menu.close());
- 
-/* Pagine */
+
+/* ---------- Pagine ---------- */
 let lista = [];
 let titoloPagina = "";
 let giro = 0;
- 
-async function mostraPagina() {
+
+function avvisoAnteprima(box) {
+  if (!anteprima) return;
+  const p = el("p", "avviso");
+  p.innerHTML = "Anteprima: queste sono sagome. Online su GitHub il sito mostra le storie della cartella <code>storie</code> " +
+    "e le foto di <code>foto/home</code>, " + SEZIONI.map(s => `<code>foto/${slug(s)}</code>`).join(", ") + ".";
+  box.append(p);
+}
+
+function messaggioErrore(e) {
+  return e && e.message === "limite"
+    ? "Too many requests right now. Please try again in a few minutes."
+    : "Photos can't be loaded right now. Please try again shortly.";
+}
+
+async function mostraPagina(rotta) {
   const mio = ++giro;
-  const richiesta = decodeURIComponent(location.hash.slice(1));
-  const sezione = SEZIONI.find(k => slug(k) === richiesta);
-  const contatti = richiesta === slug(CONTATTI);
   const box = $("pagina");
   box.replaceChildren();
-  document.querySelectorAll("#voci a").forEach(a => {
-    const attiva = (sezione && a.textContent === sezione) || (contatti && a.textContent === CONTATTI);
-    if (attiva) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  lista = []; tessere = [];
+  segnaVoce(rotta);
+  avvisoAnteprima(box);
+
+  if (rotta.tipo === "contatti") {
+    document.title = `Contact | ${SITO.nome}`;
+    const c = el("div", "colonna");
+    c.append(el("h1", "titolo", "Contact"), paginaContatti());
+    box.append(c);
+    return;
+  }
+
+  if (rotta.tipo === "home") {
+    document.title = SITO.nome;
+    titoloPagina = SITO.nome;
+    const eroe = el("section", "eroe");
+    eroe.append(el("h1", null, SITO.nome));
+    if (SITO.frase) eroe.append(el("p", null, SITO.frase));
+    const giu = el("button", "giu"); giu.type = "button"; giu.setAttribute("aria-label", "Scroll to stories");
+    giu.innerHTML = '<svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l21 20L44 2"/></svg>';
+    giu.addEventListener("click", () => {
+      const dest = $("contenuto");
+      if (dest) scrollTo({ top: dest.getBoundingClientRect().top + scrollY - (testataFissa() ? $("testa").offsetHeight : 0) - 24, behavior: "smooth" });
+    });
+    eroe.append(giu);
+    const contenuto = el("div", "colonna"); contenuto.id = "contenuto";
+    box.append(eroe, contenuto);
+    const stato = el("p", "vuoto", "Loading…"); contenuto.append(stato);
+    try {
+      const cat = await catalogo();
+      if (mio !== giro) return;
+      stato.remove();
+      if (cat.storie.length) {
+        contenuto.append(elencoStorie(cat.storie));
+      } else {
+        // finché non ci sono storie, sotto il nome compaiono le foto di foto/home
+        lista = cat.cartella("home").map(file => ({ file }));
+        if (lista.length) contenuto.append(griglia()); else contenuto.append(el("p", "vuoto", "Stories coming soon."));
+      }
+    } catch (e) {
+      if (mio !== giro) return;
+      stato.textContent = messaggioErrore(e);
+    }
+    return;
+  }
+
+  if (rotta.tipo === "storia") {
+    const c = el("div", "colonna"); box.append(c);
+    const stato = el("p", "vuoto", "Loading…"); stato.style.marginTop = "60px"; c.append(stato);
+    try {
+      const cat = await catalogo();
+      if (mio !== giro) return;
+      stato.remove();
+      const i = cat.storie.findIndex(s => s.id === rotta.id);
+      if (i < 0) {
+        document.title = SITO.nome;
+        c.append(el("h1", "titolo", "Story not found"));
+        const a = el("a", "indietro", "← All stories"); a.href = "#/";
+        const p = el("p", "vuoto"); p.append(a); c.append(p);
+        return;
+      }
+      const s = cat.storie[i];
+      document.title = `${s.titolo} | ${SITO.nome}`;
+      titoloPagina = s.titolo;
+      const testa = el("header", "storia-testa");
+      const su = el("a", "indietro", "← All stories"); su.href = "#/";
+      testa.append(su, el("h1", "titolo", s.titolo));
+      if (s.data) testa.append(el("p", "data", s.data));
+      c.append(testa);
+      if (s.testo) {
+        fetch(s.testo).then(r => r.ok ? r.text() : "").then(t => {
+          t = t.trim();
+          if (t && mio === giro) testa.append(el("p", "testo", t));
+        }).catch(() => {});
+      }
+      lista = s.foto.map(file => ({ file }));
+      c.append(griglia());
+      const piede = el("nav", "storia-piede"); piede.setAttribute("aria-label", "Stories");
+      const tutte = el("a", null, "← All stories"); tutte.href = "#/"; piede.append(tutte);
+      const dopo = cat.storie[i + 1];
+      if (dopo) { const a = el("a", "succ", `Next: ${dopo.titolo} →`); a.href = `#/stories/${dopo.id}`; piede.append(a); }
+      c.append(piede);
+    } catch (e) {
+      if (mio !== giro) return;
+      stato.textContent = messaggioErrore(e);
+    }
+    return;
+  }
+
+  // Portfolio
+  const sezione = rotta.sezione;
+  document.title = sezione ? `${sezione} | ${SITO.nome}` : `Portfolio | ${SITO.nome}`;
+  titoloPagina = sezione || "Portfolio";
+  const c = el("div", "colonna"); box.append(c);
+  c.append(el("h1", "titolo", "Portfolio"));
+  const filtri = el("nav", "filtri"); filtri.setAttribute("aria-label", "Categories");
+  [["All", null], ...SEZIONI.map(s => [s, s])].forEach(([testo, s]) => {
+    const a = el("a", null, testo);
+    a.href = s ? `#/portfolio/${slug(s)}` : "#/portfolio";
+    if (s === sezione) a.setAttribute("aria-current", "page");
+    filtri.append(a);
   });
- 
-  if (anteprima) {
-    const p = el("p", "avviso");
-    p.innerHTML = "Anteprima: queste sono sagome. Online su GitHub il sito mostra le foto che carichi nelle cartelle " +
-      "<code>foto/home</code>, " + SEZIONI.map(s => `<code>foto/${slug(s)}</code>`).join(", ") + ".";
-    box.append(p);
-  }
- 
-  if (contatti) {
-    titoloPagina = CONTATTI;
-    document.title = `${CONTATTI} | ${SITO.nome}`;
-    box.append(titolo(CONTATTI), paginaContatti());
-    return;
-  }
- 
-  titoloPagina = sezione || SITO.nome;
-  document.title = sezione ? `${sezione} | ${SITO.nome}` : SITO.nome;
-  if (sezione) box.append(titolo(sezione));
- 
-  if (anteprima) {
-    lista = sezione ? sagome(9, SEZIONI.indexOf(sezione) * 3) : sagome(12, 0);
-    box.append(griglia());
-    return;
-  }
- 
-  const stato = el("p", "vuoto"); stato.textContent = "Loading photos…"; box.append(stato);
+  c.append(filtri);
+  const stato = el("p", "vuoto", "Loading photos…"); c.append(stato);
   try {
-    const percorsi = await leggiCartella(sezione ? slug(sezione) : "home");
+    const cat = await catalogo();
     if (mio !== giro) return;
-    lista = percorsi.map(p => ({ file: p.split("/").map(encodeURIComponent).join("/") }));
-    if (!lista.length) { stato.textContent = sezione ? "No photos here yet." : "No photos yet."; return; }
+    lista = cat.cartella(sezione ? slug(sezione) : "home").map(file => ({ file }));
+    if (!lista.length) { stato.textContent = "No photos here yet."; return; }
     stato.remove();
-    box.append(griglia());
+    c.append(griglia());
   } catch (e) {
     if (mio !== giro) return;
-    stato.textContent = e.message === "limite"
-      ? "Too many requests right now. Please try again in a few minutes."
-      : "Photos can't be loaded right now. Please try again shortly.";
+    stato.textContent = messaggioErrore(e);
   }
 }
- 
-function titolo(testo) { const h = el("h1", "titolo"); h.textContent = testo; return h; }
- 
+
+function elencoStorie(storie) {
+  const d = el("div", "storie");
+  storie.forEach((s, i) => {
+    const a = el("a", "storia"); a.href = `#/stories/${s.id}`;
+    const img = el("img"); img.alt = ""; img.decoding = "async"; img.loading = i < 2 ? "eager" : "lazy";
+    caricaConRiserva(img, s.copertina, 1800);
+    const t = el("span", "storia-testo");
+    t.append(el("span", "storia-titolo", s.titolo));
+    if (s.data) t.append(el("span", "storia-data", s.data));
+    a.append(img, t);
+    d.append(a);
+  });
+  return d;
+}
+
 function paginaContatti() {
   const dl = el("dl", "contatti");
   const riga = (etichetta, testo, href, esterno) => {
-    const d = el("div"); const dt = el("dt"); const dd = el("dd"); const a = el("a");
-    dt.textContent = etichetta; a.textContent = testo; a.href = href;
+    const d = el("div"); const dd = el("dd"); const a = el("a", null, testo);
+    a.href = href;
     if (esterno) { a.target = "_blank"; a.rel = "noopener"; }
-    dd.append(a); d.append(dt, dd); dl.append(d);
+    dd.append(a); d.append(el("dt", null, etichetta), dd); dl.append(d);
   };
   if (SITO.email) riga("Email", SITO.email, `mailto:${SITO.email}`);
   if (SITO.telefono) riga("Phone", SITO.telefono, `tel:${SITO.telefono.replace(/[^\d+]/g, "")}`);
@@ -369,23 +615,18 @@ function paginaContatti() {
     const h = SITO.instagram.replace(/^@/, "");
     riga("Instagram", "@" + h, `https://instagram.com/${encodeURIComponent(h)}`, true);
   }
-  if (!dl.children.length) {
-    const p = el("p", "vuoto");
-    p.textContent = "Contact details coming soon.";
-    return p;
-  }
-  return dl;
+  return dl.children.length ? dl : el("p", "vuoto", "Contact details coming soon.");
 }
- 
-/* Griglia a righe: ogni riga è larga quanto la colonna e le sue foto hanno la stessa altezza */
+
+/* ---------- Griglia: ogni riga è larga quanto la colonna e le sue foto hanno la stessa altezza ---------- */
 const proporzioni = (() => { try { return new Map(JSON.parse(localStorage.getItem("proporzioni") || "[]")); } catch (e) { return new Map(); } })();
 function salvaProporzioni() {
-  try { localStorage.setItem("proporzioni", JSON.stringify([...proporzioni].slice(-500))); } catch (e) {}
+  try { localStorage.setItem("proporzioni", JSON.stringify([...proporzioni].slice(-800))); } catch (e) {}
 }
 let tessere = [], attesaDisponi = 0;
- 
-function altezzaIdeale(W) { return W < 600 ? 250 : W < 1000 ? 340 : 460; }
- 
+
+function altezzaIdeale(W) { return W < 600 ? 250 : W < 1000 ? 340 : 440; }
+
 function griglia() {
   const g = el("div", "griglia"); g.id = "griglia";
   tessere = lista.map((f, i) => {
@@ -412,20 +653,17 @@ function griglia() {
     return b;
   });
   requestAnimationFrame(() => disponi(g));
-  disponi(g);
   return g;
 }
- 
+
 function disponi(g = $("griglia")) {
-  if (!g || !tessere.length) return;
-  const stile = getComputedStyle(g);
-  const larghezzaBox = g.isConnected ? g.clientWidth : $("pagina").clientWidth;
-  const W = larghezzaBox - (parseFloat(stile.paddingLeft) || 0) - (parseFloat(stile.paddingRight) || 0);
+  if (!g || !g.isConnected || !tessere.length) return;
+  const W = g.clientWidth;
   if (W <= 0) return;
-  const gap = parseFloat(stile.rowGap) || 8;
+  const gap = parseFloat(getComputedStyle(g).rowGap) || 8;
   const h0 = altezzaIdeale(W);
   const rapporti = lista.map(f => proporzioni.get(f.file) || 1.5);
- 
+
   // Raggruppo le foto in righe: chiudo la riga quando è piena, scegliendo l'altezza più vicina a quella ideale
   const righe = [];
   let riga = [], somma = 0;
@@ -444,7 +682,7 @@ function disponi(g = $("griglia")) {
     }
   });
   if (riga.length) righe.push({ indici: riga, piena: false, somma });
- 
+
   g.replaceChildren();
   righe.forEach(({ indici, piena, somma }) => {
     const d = el("div", "riga");
@@ -457,8 +695,8 @@ function disponi(g = $("griglia")) {
     g.append(d);
   });
 }
- 
-/* Foto a schermo intero */
+
+/* ---------- Foto a schermo intero ---------- */
 const lb = $("lb");
 let indice = 0;
 function apri(i) { indice = i; mostra(); if (!lb.open) lb.showModal(); }
@@ -468,7 +706,7 @@ function mostra() {
   delete img.dataset.riserva;
   caricaConRiserva(img, f.file, 2048);
   img.alt = `${titoloPagina}, photo ${indice + 1}`;
-  $("lb-testo").textContent = "";
+  $("lb-testo").textContent = titoloPagina === SITO.nome ? "" : titoloPagina;
   $("lb-conta").textContent = `${indice + 1} / ${lista.length}`;
   const piu = lista.length > 1;
   $("lb-prec").hidden = !piu; $("lb-succ").hidden = !piu;
@@ -495,19 +733,43 @@ lb.addEventListener("touchend", e => {
   if (Math.abs(dx) > 50) scorri(dx < 0 ? 1 : -1);
   x0 = null;
 }, { passive: true });
- 
-addEventListener("hashchange", () => { if (menu.open) menu.close(); mostraPagina(); scrollTo(0, 0); });
+
+/* ---------- Avvio e cambi pagina ---------- */
+const testataFissa = () => getComputedStyle($("testa")).position === "sticky";
+function misuraTestata() { document.documentElement.style.setProperty("--h-testa", $("testa").offsetHeight + "px"); }
+
+try { history.scrollRestoration = "manual"; } catch (e) {}
+const posizioni = new Map();
+let rottaAttuale = null;
+
+function chiaveRotta(r) { return r.tipo + ":" + (r.id || r.sezione || ""); }
+
+async function cambiaRotta() {
+  const r = leggiRotta();
+  const chiave = chiaveRotta(r);
+  if (chiave === rottaAttuale) return;          // hashchange e popstate arrivano insieme
+  const prima = rottaAttuale;
+  if (prima) posizioni.set(prima, scrollY);
+  rottaAttuale = chiave;
+  if (lb.open) lb.close();
+  // tornando da una storia all'elenco si riparte da dove si era
+  const torna = prima && prima.startsWith("storia:") && r.tipo === "home" ? posizioni.get(chiave) : 0;
+  scrollTo(0, 0);
+  await mostraPagina(r);
+  if (torna) requestAnimationFrame(() => scrollTo(0, torna));
+}
+
+$("nome").textContent = SITO.nome;
+$("piede").textContent = `© ${new Date().getFullYear()} ${SITO.nome}`;
+misuraTestata();
+addEventListener("hashchange", cambiaRotta);
+addEventListener("popstate", cambiaRotta);
 let attesaResize = 0;
 addEventListener("resize", () => {
   cancelAnimationFrame(attesaResize);
-  attesaResize = requestAnimationFrame(() => {
-    disponi();
-  });
+  attesaResize = requestAnimationFrame(() => { misuraTestata(); disponi(); });
 });
- 
-intestazione();
-mostraPagina();
+cambiaRotta();
 </script>
 </body>
 </html>
- 
