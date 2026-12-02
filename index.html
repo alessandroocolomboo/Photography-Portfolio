@@ -16,7 +16,8 @@
 
   PORTFOLIO: foto sciolte per genere
     foto/home         griglia "All" della pagina Portfolio (e pagina di apertura finché non ci sono storie)
-    foto/motorsport   foto/sky   foto/nature   foto/street
+    foto/motorsport   foto/sky   foto/nature   foto/street   foto/people
+    Una cartella nuova si vede solo se aggiungi il suo nome in SEZIONI qui sotto.
 
   AGGIUNGERE FOTO (anche da telefono, dal browser su github.com)
     Entra nella cartella, Add file > Upload files, scegli le foto, Commit changes.
@@ -29,7 +30,7 @@
     Add file > Create new file, come nome scrivi per esempio  foto/stories/2026-09-07 WEC - Monza/testo.txt ,
     scrivi due righe sul lavoro, Commit. Poi entra nella cartella e carica le foto.
 
-  CONTATTI E FRASE DI APERTURA: si modificano qui sotto, in SITO.
+  CONTATTI, FRASE DI APERTURA E MODULO "SCRIVIMI": si modificano qui sotto, in SITO.
 -->
 <html lang="en">
 <head>
@@ -39,14 +40,18 @@
 
 const SITO = {
   nome: "Alessandro Colombo",
-  frase: "Motorsport, sky, nature and street.",   // frase sotto il nome nella pagina di apertura
+  frase: "Shooting what moves, and what doesn't. Portfolio of my best amateur shots.",   // frase sotto il nome nella pagina di apertura
   email: "alessandroocolombo@gmail.com",
   telefono: "",                                   // es. "+39 333 1234567" (vuoto = non compare)
   instagram: "alessandrocolombo.pic",             // senza @
+  // Modulo "scrivimi" nella pagina Contact. Chiave gratuita da web3forms.com (Create Access Key,
+  // scrivi la tua email, la chiave ti arriva per posta). Finché è vuota, al posto del modulo
+  // si vedono email e Instagram; con la chiave si vede solo il modulo.
+  chiaveModulo: "",
 };
 
 // Generi della pagina Portfolio, in quest'ordine. Ognuno mostra la cartella foto/<nome in minuscolo>.
-const SEZIONI = ["Motorsport", "Sky", "Nature", "Street"];
+const SEZIONI = ["Motorsport", "Sky", "Nature", "Street", "People"];
 
 // true: il sito rimpicciolisce da solo le foto per farle caricare veloci (servizio gratuito images.weserv.nl).
 // false: mostra i file originali così come li carichi.
@@ -60,9 +65,9 @@ const GITHUB = { utente: "", repository: "" };
 <link rel="icon" type="image/png" href="favicon.png?v=4">
 <link rel="apple-touch-icon" href="favicon.png?v=4">
 <title>Alessandro Colombo</title>
-<meta name="description" content="Photography by Alessandro Colombo: motorsport, sky, nature, street.">
+<meta name="description" content="Photography by Alessandro Colombo: motorsport, sky, nature, street, people.">
 <meta property="og:title" content="Alessandro Colombo Photography">
-<meta property="og:description" content="Stories and photos: motorsport, sky, nature, street.">
+<meta property="og:description" content="Stories and photos: motorsport, sky, nature, street, people.">
 <meta property="og:image" content="https://alessandroocolomboo.github.io/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -171,6 +176,7 @@ const GITHUB = { utente: "", repository: "" };
   .filtri a { color: var(--grigio); text-decoration: none; font-weight: 500; font-size: .9375rem; padding-bottom: 3px; border-bottom: 1px solid transparent; }
   .filtri a:hover { color: var(--bianco); }
   .filtri a[aria-current="page"] { color: var(--bianco); border-bottom-color: var(--bianco); }
+  @media (max-width: 480px) { .filtri { gap: 8px 15px; } .filtri a { font-size: .875rem; } }
 
   /* Pagina di una storia */
   .storia-testa { text-align: center; margin: clamp(36px, 5vw, 72px) 0 clamp(30px, 4vw, 56px); }
@@ -206,6 +212,36 @@ const GITHUB = { utente: "", repository: "" };
     content: attr(data-msg); position: absolute; inset: 0; display: grid; place-items: center;
     padding: 12px; text-align: center; font-size: .8125rem; color: var(--grigio);
   }
+
+  /* Modulo contatti */
+  .modulo { max-width: 500px; margin: clamp(40px, 8vw, 120px) auto 0; display: grid; gap: 26px; text-align: left; }
+  .campo { display: grid; gap: 8px; }
+  .campo > span { font-size: .8125rem; color: var(--tenue); }
+  .campo input, .campo textarea {
+    width: 100%; margin: 0; padding: 11px 12px; font: inherit; font-size: 1rem; line-height: 1.4;
+    color: var(--bianco); background: var(--sfondo); border: 1px solid #4A4A4A; border-radius: 3px;
+    transition: border-color .15s;
+  }
+  .campo textarea { min-height: 132px; resize: vertical; }
+  .campo input::placeholder, .campo textarea::placeholder { color: #858585; opacity: 1; }
+  .campo input:hover, .campo textarea:hover { border-color: #6A6A6A; }
+  .campo input:focus, .campo textarea:focus, .campo input:focus-visible, .campo textarea:focus-visible { outline: none; border-color: #CFCFCF; }
+  .esca { display: none !important; }
+  .invio { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+  .invio button {
+    min-width: 110px; padding: 10px 28px; font: inherit; font-weight: 500; font-size: .9375rem;
+    color: #111; background: var(--bianco); border: 0; border-radius: 3px; cursor: pointer; transition: background .15s;
+  }
+  .invio button:hover { background: #E4E4E4; }
+  .invio button:disabled { opacity: .6; cursor: default; }
+  .esito { margin: 0; font-size: .875rem; color: var(--tenue); }
+  .esito.errore { color: #FF9A8F; }
+  .grazie { max-width: 500px; margin: clamp(40px, 8vw, 120px) auto 0; text-align: center; }
+  .grazie p { margin: 0; color: var(--tenue); }
+  .grazie .grazie-titolo { margin-bottom: 6px; color: var(--bianco); font-weight: 600; font-size: 1.25rem; }
+  .modulo + .contatti, .grazie + .contatti { margin-top: clamp(56px, 7vw, 88px); }
+  .modulo + .contatti, .grazie + .contatti { gap: 18px; }
+  .modulo + .contatti dd, .grazie + .contatti dd { font-size: 1rem; }
 
   /* Contatti */
   .contatti { display: grid; gap: 30px; justify-items: center; text-align: center; margin: 0; }
@@ -477,7 +513,9 @@ async function mostraPagina(rotta) {
   if (rotta.tipo === "contatti") {
     document.title = `Contact | ${SITO.nome}`;
     const c = el("div", "colonna");
-    c.append(el("h1", "titolo", "Contact"), paginaContatti());
+    c.append(el("h1", "titolo", "Contact"));
+    // con il modulo attivo si vede solo il modulo; senza chiave restano email e Instagram
+    c.append(SITO.chiaveModulo || anteprima ? moduloContatto() : paginaContatti());
     box.append(c);
     return;
   }
@@ -600,6 +638,47 @@ function elencoStorie(storie) {
     d.append(a);
   });
   return d;
+}
+
+function moduloContatto() {
+  const f = el("form", "modulo");
+  f.innerHTML = `
+    <label class="campo"><span>Name *</span>
+      <input name="name" type="text" required maxlength="120" autocomplete="name" placeholder="Your Name..."></label>
+    <label class="campo"><span>Email Address *</span>
+      <input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="Your Email Address..."></label>
+    <label class="campo"><span>Message *</span>
+      <textarea name="message" required maxlength="5000" rows="6" placeholder="Your Message..."></textarea></label>
+    <input class="esca" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="invio"><button type="submit">Submit</button><p class="esito" role="status" aria-live="polite"></p></div>`;
+  const bottone = f.querySelector("button");
+  const esito = f.querySelector(".esito");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    esito.classList.remove("errore");
+    if (!SITO.chiaveModulo) { esito.textContent = "Anteprima: il modulo invia messaggi solo online, dopo aver messo la chiave in SITO."; return; }
+    const dati = new FormData(f);
+    dati.append("access_key", SITO.chiaveModulo);
+    dati.append("subject", `New message from ${String(dati.get("name")).trim()} (photography site)`);
+    dati.append("from_name", `${SITO.nome} Photography`);
+    bottone.disabled = true; bottone.textContent = "Sending…"; esito.textContent = "";
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: dati, headers: { Accept: "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || "errore");
+      const ok = el("div", "grazie");
+      ok.setAttribute("role", "status");
+      ok.append(el("p", "grazie-titolo", "Thank you!"), el("p", null, "Your message has been sent. I'll get back to you soon."));
+      f.replaceWith(ok);
+    } catch (err) {
+      bottone.disabled = false; bottone.textContent = "Submit";
+      esito.classList.add("errore");
+      esito.textContent = SITO.email
+        ? `The message couldn't be sent. Please try again or write to ${SITO.email}.`
+        : "The message couldn't be sent. Please try again.";
+    }
+  });
+  return f;
 }
 
 function paginaContatti() {
