@@ -44,6 +44,7 @@ const SITO = {
   email: "alessandroocolombo@gmail.com",
   telefono: "",                                   // es. "+39 333 1234567" (vuoto = non compare)
   instagram: "alessandrocolombo.pic",             // senza @
+  tiktok: "alessandroocolombo",                   // senza @ (vuoto = non compare)
   // Modulo "scrivimi" nella pagina Contact. Chiave gratuita da web3forms.com (Create Access Key,
   // scrivi la tua email, la chiave ti arriva per posta). Finché è vuota, al posto del modulo
   // si vedono email e Instagram; con la chiave si vede solo il modulo.
@@ -694,6 +695,10 @@ function paginaContatti() {
   if (SITO.instagram) {
     const h = SITO.instagram.replace(/^@/, "");
     riga("Instagram", "@" + h, `https://instagram.com/${encodeURIComponent(h)}`, true);
+  }
+  if (SITO.tiktok) {
+    const h = SITO.tiktok.replace(/^@/, "");
+    riga("TikTok", "@" + h, `https://www.tiktok.com/@${encodeURIComponent(h)}`, true);
   }
   return dl.children.length ? dl : el("p", "vuoto", "Contact details coming soon.");
 }
